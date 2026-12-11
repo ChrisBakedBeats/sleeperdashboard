@@ -3,6 +3,7 @@ import * as S from "./sleeper";
 import WeekChart from "./WeekChart";
 import Opportunity from "./Opportunity";
 import DefenseStats from "./DefenseStats";
+import SeasonStats from "./SeasonStats";
 import { entryFor, loadStats, unsupportedKeys, validate, weeklyPoints } from "./stats";
 
 type Props = { id: string; players: S.PlayerMap; leagues: S.League[]; leagueId?: string; onLeague: (id: string) => void; week: number; userId: string; trending: S.Trend[] };
@@ -88,6 +89,8 @@ export default function PlayerPage({ id, players, leagues, leagueId, onLeague, w
           </section>
         )}
       </div>
+
+      <SeasonStats id={id} p={p} />
 
       <h3>League stats</h3>
       <nav aria-label="Leagues">
